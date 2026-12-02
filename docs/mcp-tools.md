@@ -41,7 +41,8 @@ These tools read HeyMax's card catalogue and the member's linked-card data. They
 | Tool | Input | Result | Access | Private |
 | --- | --- | --- | --- | --- |
 | `find_merchants` | Optional `merchant_name`, `categories`, `limit` | Matching HeyMax merchants, earning rates, available earning paths, and each merchant's tracked link. | Read | Yes |
-| `get_upcoming_deals` | Optional `limit` | Upcoming dated HeyMax deals in the member's market. | Read | Yes |
+| `get_current_deals` | None | HeyMax deals live now in the member's market: each merchant's upsized and usual rates, rates by earning category, end date and tracked link, shown as deal cards. | Read | Yes |
+| `get_upcoming_deals` | Optional `limit` | HeyMax deals in the member's market that start in the coming week. | Read | Yes |
 | `get_product_tracking_link` | Required `product_url`: a Shopee, Lazada or Taobao product page | The member's tracked HeyMax link for that product, the product name and its Max Miles earn rate, or a message to use the HeyMax app when no link can be made. | Write | Yes |
 | `render_affiliate_offers` | Required `offers`; optional `selected_rate_names_by_merchant` | An offer-card display built from offers already returned in the conversation. | Read | Yes |
 
