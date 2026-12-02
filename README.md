@@ -9,29 +9,34 @@ HeyMax has two parts:
 
 The skills only plan. Members complete Max Miles transfers and HeyMax First draws in the HeyMax app. The one change the skills make to account data is a recorded loyalty balance, and they save it only when the member asks.
 
-## Use HeyMax in ChatGPT
+## Use HeyMax in ChatGPT or Codex
 
-HeyMax is a plugin in ChatGPT. The plugin includes the server connection and the four skills.
+HeyMax is a plugin in the ChatGPT and Codex plugin directory. The plugin includes the server connection and the four skills.
 
-1. Find **HeyMax** in the ChatGPT plugin directory and install it.
+1. Open [HeyMax in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6a50b1d175f4819185ed72a9698a0c83) and install it.
 2. Click **Connect** and sign in to HeyMax.
 3. Review the access on the HeyMax consent screen, then approve it.
 
 ## Use HeyMax in other assistants
 
-HeyMax is not listed in other plugin directories yet. Connect the server, then install the skills. HeyMax sign-in works only from the assistants in the table below and the others listed in the [connection guide](docs/mcp.md#connect).
+HeyMax is not listed in other plugin directories yet. Connect the server, then install the skills. HeyMax sign-in works only from the assistants below and the others listed in the [connection guide](docs/mcp.md#connect).
+
+To let your assistant do it, ask: "Set up HeyMax using https://github.com/max-now/heymax-plugin/blob/main/docs/mcp.md#for-ai-agents". The [connection guide](docs/mcp.md#for-ai-agents) walks the assistant through connecting, installing the skills and checking the connection.
 
 1. Add the remote MCP server `https://heymax.ai/user-mcp/mcp` with the name `heymax-user`.
-2. Sign in to HeyMax when the assistant opens your browser.
-3. Install the four skills from [`skills/`](skills/). Copy each skill folder into the folder where your assistant loads skills, such as `~/.claude/skills/` for Claude Code. You can also ask the assistant to do it: "Install the HeyMax skills from https://github.com/max-now/heymax-plugin/tree/main/skills."
+2. Sign in to HeyMax in your own browser.
+3. Install the four skills from [`skills/`](skills/). Copy each skill folder into the folder where your assistant loads skills, such as `~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Cursor.
+4. Start a new chat and ask "Check my HeyMax connection". It should return your Max Miles balance.
 
 The assistant needs the server connection to use HeyMax. Without the skills, it can still call the tools, but it does not follow the HeyMax workflows.
 
 | Assistant | Connect the server | Sign in |
 | --- | --- | --- |
-| Claude Code | `claude mcp add --transport http heymax-user https://heymax.ai/user-mcp/mcp` | Run `/mcp`, select `heymax-user`, and authenticate. |
-| Codex | `codex mcp add heymax-user --url https://heymax.ai/user-mcp/mcp` | `codex mcp login heymax-user` |
-| Claude web or desktop, Cursor and grok.com | Add a custom connector with the server URL. | Sign in when the app prompts you. |
+| Claude Code | `claude mcp add --transport http --scope user heymax-user https://heymax.ai/user-mcp/mcp` | Restart Claude Code, run `/mcp`, select `heymax-user`, and authenticate. |
+| Codex CLI, without the plugin | `codex mcp add heymax-user --url https://heymax.ai/user-mcp/mcp` | `codex mcp login heymax-user` |
+| Claude web or desktop | Paste [this link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=HeyMax&connectorUrl=https%3A%2F%2Fheymax.ai%2Fuser-mcp%2Fmcp) into a new browser tab to open the custom connector form with HeyMax filled in, then click **Create**. | Sign in when Claude prompts you. |
+| Cursor | Add `"heymax-user": { "url": "https://heymax.ai/user-mcp/mcp" }` under `mcpServers` in `~/.cursor/mcp.json`. | In Cursor Settings, open **Tools & MCP** and click **Connect** next to `heymax-user`. |
+| grok.com | Open **Settings**, then **Connectors**, then **Add custom connector**, and enter the server URL. grok.com does not load skills. | Sign in when Grok prompts you. |
 
 ## Example prompts
 
