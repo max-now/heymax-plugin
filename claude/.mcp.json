@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "heymax-user": {
+      "type": "http",
+      "url": "https://heymax.ai/user-mcp/mcp"
+    }
+  }
+}

@@ -15,7 +15,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Build the release tree
+        # Only the private source repository has the publish script, which
+        # copies the shared files into the Claude folder.
+        if: hashFiles('scripts/publish') != ''
+        run: python3 scripts/publish check
       - name: Validate release files
+        working-directory: ${{ hashFiles('scripts/publish') != '' && '.dev/public-preview' || '.' }}
         run: |
           python3 - <<'PY'
           import json
@@ -29,7 +35,7 @@ jobs:
                   raise SystemExit(message)
 
           marketplace = read(".claude-plugin/marketplace.json")["plugins"][0]
-          claude = read(".claude-plugin/plugin.json")
+          claude = read("claude/.claude-plugin/plugin.json")
           codex = read(".codex-plugin/plugin.json")
           muse = read(".muse-plugin/plugin.json")
           for manifest in (marketplace, claude, codex, muse, read("plugin.json")):
@@ -40,7 +46,11 @@ jobs:
               )
 
           endpoint = "https://heymax.ai/user-mcp/mcp"
-          for path, transport in ((".mcp.json", "http"), ("mcp.json", "streamable-http")):
+          for path, transport in (
+              (".mcp.json", "http"),
+              ("claude/.mcp.json", "http"),
+              ("mcp.json", "streamable-http"),
+          ):
               servers = read(path)["mcpServers"]
               require(set(servers) == {"heymax-user"}, f"{path}: unexpected MCP servers")
               server = servers["heymax-user"]
@@ -54,7 +64,12 @@ jobs:
               "Muse manifest: unexpected MCP configuration",
           )
           require(codex["mcpServers"] == "./.mcp.json", "Codex must use the root MCP config")
-          require(marketplace["source"] == "./", "Marketplace must use the package root")
+          require(marketplace["source"] == "./claude", "Claude marketplace must use the claude folder")
+          root_plugin = read(".agents/plugins/marketplace.json")["plugins"][0]
+          require(
+              (root_plugin["name"], root_plugin["source"]["path"]) == ("heymax", "./"),
+              "Codex and Muse marketplace must use the package root",
+          )
 
           skills_dir = Path(codex["skills"])
           require(skills_dir == Path("skills"), "Codex must use the packaged skills")
@@ -62,6 +77,12 @@ jobs:
           require(
               bool(skills) and skills == {Path(skill["path"]) for skill in capabilities["skills"]},
               "Muse must declare the packaged skills",
+          )
+          claude_skills = Path("claude/skills")
+          require(
+              {path.relative_to(claude_skills): path.read_text() for path in claude_skills.glob("*/SKILL.md")}
+              == {path.relative_to(skills_dir): path.read_text() for path in skills},
+              "The Claude folder must carry the packaged skills",
           )
 
           print(f"Validated HeyMax {marketplace['version']} package")
