@@ -1,6 +1,6 @@
 {
   "name": "heymax",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "description": "Find award flights, plan funding with airline miles, bank points, and Max Miles, get the most from linked cards, and use rewards through the authenticated HeyMax User MCP.",
   "author": {
     "name": "HeyMax",
@@ -41,9 +41,7 @@
       "How many KrisFlyer miles can I get from my balances and Max Miles?",
       "Which of my cards should I use at Din Tai Fung, and how much bonus cap is left?"
     ],
-    "brandColor": "#21005E",
-    "composerIcon": "./assets/heymax-app-icon-512.png",
-    "logo": "./assets/heymax-app-icon-1024.png"
+    "brandColor": "#21005E"
   },
   "license": "Apache-2.0",
   "extensions": {

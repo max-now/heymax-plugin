@@ -63,12 +63,6 @@ jobs:
               bool(skills) and skills == {Path(skill["path"]) for skill in capabilities["skills"]},
               "Muse must declare the packaged skills",
           )
-          for asset in (claude["icon"], codex["interface"]["composerIcon"], codex["interface"]["logo"]):
-              path = Path(asset)
-              require(
-                  path.parts[0] == "assets" and ".." not in path.parts and path.is_file(),
-                  f"Missing or invalid packaged asset: {asset}",
-              )
 
           print(f"Validated HeyMax {marketplace['version']} package")
           PY
