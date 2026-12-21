@@ -19,7 +19,8 @@ If existing miles already cover the target, say so first and do not propose a dr
 - Call `quote_transfers_to_program` with the issuing program and `balances` omitted. It covers saved balances and the Max Miles wallet with route rates, minimums and blocks applied. `points_received` is final airline credit.
 - Explicit `balances` are hypothetical, never saved, and replace the whole input.
 - Count one route per source. Do not add fees in different currencies.
-- For a Max Miles route, confirm the partner is active with `list_active_redeem_options`, then read `get_transfer_details` for limits, annual caps and timing. Do not show the membership details it returns.
+- For a Max Miles route, confirm the partner is active with `list_active_redeem_options`. Plan every route, including the Max Miles leg into yuu, only from its returned edge: `min_transfer_amount`, `transfer_block`, `transfer_fee`, `processing_business_days`, `transfer_link` and `notes`.
+- Edges omit the maximum transfer and any partner downtime, so tell the member to check both in the HeyMax app before transferring.
 - If the target balance is unknown, estimate assuming zero existing airline miles and invite the user to correct it.
 
 ## Close a shortfall with HeyMax First

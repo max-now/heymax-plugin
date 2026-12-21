@@ -44,18 +44,18 @@ Then go to [Verify the connection](#verify-the-connection).
    ```bash
    claude mcp add --transport http --scope user heymax-user https://heymax.ai/user-mcp/mcp
    ```
-2. [Install the skills](#install-the-skills) in `~/.claude/skills`.
+2. Optional: [install the skills](#install-the-skills) in `~/.claude/skills`.
 3. Restart Claude Code, run `/mcp`, select `heymax-user`, choose Authenticate, and sign in to HeyMax in the browser.
 4. Go to [Verify the connection](#verify-the-connection).
 
-New tools and skills load only after the restart. If `get_miles_balance` is not available, start a new Claude Code session.
+New tools and skills load only after the restart. If HeyMax tools are not available, start a new Claude Code session.
 
 ### Claude.ai
 
 1. Copy this link and paste it into a new browser tab. Do not click it inside Claude; clicking it inside Claude opens the plugins page without the form. In a new tab it opens the Add custom connector form with HeyMax filled in.
    `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=HeyMax&connectorUrl=https%3A%2F%2Fheymax.ai%2Fuser-mcp%2Fmcp`
 2. Click Create, then sign in to HeyMax and approve the access.
-3. Start a new chat, turn on HeyMax in the tools menu if it is off, and send: "Check my HeyMax connection".
+3. Start a new chat and turn on HeyMax in the tools menu if it is off. Then go to [Verify the connection](#verify-the-connection).
 
 If the link does not open the form:
 1. Click Customize in the left sidebar.
@@ -75,7 +75,7 @@ Connectors added during a chat usually do not appear in that same chat, which is
    ```json
    { "mcpServers": { "heymax-user": { "url": "https://heymax.ai/user-mcp/mcp" } } }
    ```
-2. [Install the skills](#install-the-skills) in `~/.cursor/skills`.
+2. Optional: [install the skills](#install-the-skills) in `~/.cursor/skills`.
 3. Open Cursor Settings, go to Tools & MCP, find `heymax-user`, click Connect, and sign in to HeyMax.
 4. If HeyMax tools are not available, reload the Cursor window. Then go to [Verify the connection](#verify-the-connection).
 
@@ -83,7 +83,7 @@ Connectors added during a chat usually do not appear in that same chat, which is
 
 1. On grok.com, open Settings, then Connectors, then Add custom connector.
 2. Enter the URL `https://heymax.ai/user-mcp/mcp`, save, and sign in to HeyMax.
-3. Start a new chat and send: "Check my HeyMax connection".
+3. Start a new chat. Then go to [Verify the connection](#verify-the-connection).
 
 grok.com does not load skills.
 
@@ -91,7 +91,7 @@ grok.com does not load skills.
 
 1. Add a custom MCP server with URL `https://heymax.ai/user-mcp/mcp` in your Manus connector settings.
 2. Sign in to HeyMax in your own browser.
-3. Add the skills through Manus's skill settings, if your Manus plan supports skills.
+3. Optional: add the skills through Manus's skill settings, if your Manus plan supports skills.
 
 Then go to [Verify the connection](#verify-the-connection).
 
@@ -104,13 +104,17 @@ There is no HeyMax plugin for other apps yet.
    - Transport: streamable HTTP
    - Common JSON form: `{ "mcpServers": { "heymax-user": { "url": "https://heymax.ai/user-mcp/mcp" } } }`. Field names vary by app.
 2. Sign in to HeyMax. The app should discover OAuth from the server automatically.
-3. If the app loads skills from a folder, [install the skills](#install-the-skills) there.
+3. Optional: if the app loads skills from a folder, [install the skills](#install-the-skills) there.
 
 If sign-in fails with an unsupported-client error, this app is not supported yet.
 
 ## Install the skills
 
-ChatGPT and Codex include the skills in the plugin. In other apps, copy each of the four folders in the [`skills` folder](https://github.com/max-now/heymax-plugin/tree/main/skills) (`rewards`, `search-flights`, `plan-miles-funding`, `card-maximiser`) into the folder where your app loads skills, keeping the folder names. Install them at user level, such as `~/.claude/skills` for Claude Code or `~/.cursor/skills` for Cursor, and replace any older copies.
+ChatGPT and Codex include the skills in the plugin. In other apps the skills are optional. To install them, copy each of the four folders in the [`skills` folder](https://github.com/max-now/heymax-plugin/tree/main/skills) (`rewards`, `search-flights`, `plan-miles-funding`, `card-maximiser`) into the folder where your app loads skills, keeping the folder names. Install them at user level, such as `~/.claude/skills` for Claude Code or `~/.cursor/skills` for Cursor.
+
+If a folder with the same name already exists, update it only if it is a HeyMax skill: its `SKILL.md` has the line `name: <folder name>` and mentions HeyMax. Otherwise skip it and leave it as it is. Never delete a skill folder.
+
+An assistant setting this up for you must first ask, naming the source and the destination folder, and install or update the skills only if you agree.
 
 On Claude.ai, the skills are optional:
 1. Open the [`skills` folder](https://github.com/max-now/heymax-plugin/tree/main/skills).
@@ -119,12 +123,15 @@ On Claude.ai, the skills are optional:
 
 ## Verify the connection
 
-Start a new chat and ask "Check my HeyMax connection". The assistant calls `get_miles_balance`.
+Check that the app shows HeyMax as connected or authenticated, such as under `/mcp` in Claude Code, Tools & MCP in Cursor, or the connector list in other apps. You do not need to read any HeyMax data to verify the connection.
+
+An assistant asked to check the connection reports the app's connector status. It never reads your balance, profile or other private details only to verify. If it cannot confirm the sign-in, it says so and offers a read you choose, such as a cached flight search.
 
 | Result | Meaning | Action |
 | --- | --- | --- |
-| Returns a balance | Connected | Try the [example prompts](#examples). |
+| HeyMax shows as connected, or a read you chose works | Connected | Try the [example prompts](#examples). |
 | No HeyMax tools available | Tools not loaded in this session | Start a new chat (chat apps) or reload or restart the app (desktop and coding apps), then try again. |
+| A tool says a permission was not granted | Connected, but you did not grant access to that data | Other requests still work. To use that data, reconnect HeyMax in the app's connector settings and grant it on the consent screen. |
 | Authentication or 401 error | Sign-in not finished or expired | Connect or reconnect HeyMax in the app's connector settings, then try again. |
 | Region or availability error | Member is outside Singapore or Hong Kong | HeyMax MCP is available only to members in Singapore and Hong Kong. |
 
@@ -135,7 +142,7 @@ Start a new chat and ask "Check my HeyMax connection". The assistant calls `get_
 | Sign-in loops or fails | Confirm the app is in the [Connect](#connect) table. Sign out of HeyMax in the browser and connect again. |
 | Custom connector option missing in Claude.ai | The plan or organisation does not allow custom connectors. On Team or Enterprise, an owner must allow it. |
 | Rate limit error | The limit is 30 calls per tool per minute and 500 per day per member. Wait before retrying. Do not retry write tools. |
-| Worked before, now fails | The sign-in expired or was revoked. Reconnect in the app's connector settings. |
+| Worked before, now fails with an authentication error | The sign-in expired or was revoked. Reconnect in the app's connector settings. |
 
 ## What the connector does
 

@@ -19,12 +19,12 @@ HeyMax is a plugin in the ChatGPT and Codex plugin directory. The plugin include
 
 ## Use HeyMax in other assistants
 
-HeyMax is not listed in other plugin directories yet. Connect the server, then install the skills. HeyMax sign-in works only from the assistants below and the others listed in the [connection guide](docs/mcp.md#connect).
+HeyMax is not listed in other plugin directories yet. Connect the server, then optionally install the skills. HeyMax sign-in works only from the assistants below and the others listed in the [connection guide](docs/mcp.md#connect).
 
 1. Add the remote MCP server `https://heymax.ai/user-mcp/mcp` with the name `heymax-user`.
 2. Sign in to HeyMax in your own browser.
-3. Install the four skills from [`skills/`](skills/). Copy each skill folder into the folder where your assistant loads skills, such as `~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Cursor.
-4. Start a new chat and ask "Check my HeyMax connection". It should return your Max Miles balance.
+3. Optional: install the four skills from [`skills/`](skills/) into the folder where your assistant loads skills, such as `~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Cursor. Follow [Install the skills](docs/mcp.md#install-the-skills), which keeps any existing folder that is not a HeyMax skill.
+4. Check that your assistant shows HeyMax as connected. [Verify the connection](docs/mcp.md#verify-the-connection) explains each result without reading your HeyMax data.
 
 The assistant needs the server connection to use HeyMax. Without the skills, it can still call the tools, but it does not follow the HeyMax workflows.
 

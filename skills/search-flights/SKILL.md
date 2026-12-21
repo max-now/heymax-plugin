@@ -17,7 +17,7 @@ Call `search_cash_flights` with uppercase IATA codes, the full party, `cabin_cla
 
 ## Award flights
 
-1. Call `search_cached_award_flights` for the date window with the full party and cabin.
+1. Call `search_cached_award_flights` with the full party and cabin. Each call covers at most 31 days, counting both ends. Split a longer window into consecutive, non-overlapping calls with the same filters, such as 1–30 June and 1–31 July. If a call fails, name its dates as unchecked; never report them as having no seats.
 2. Refresh with `start_award_flight_search`, one direction per task:
    - If the cache has matches, refresh the best three dates.
    - If not, search up to 11 dates per direction: the user's dates, or for a longer window the 11 best, such as the cheapest cash dates.
