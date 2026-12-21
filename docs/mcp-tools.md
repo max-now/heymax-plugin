@@ -62,7 +62,6 @@ Flight prices and availability are observations, not reservations. A live search
 | `render_flight_comparison` | Required `flight_data` (one to three itineraries, best first, each with optional `trip_coverage`, plus `cash_equivalent` on awards); optional `title`, `passengers` (per-passenger award prices then show as party totals) | A comparison display built from already returned itineraries. | Read | Yes |
 | `get_transfer_routes_to_program` | Required `target_program` | Transfer routes into that program with rates, fees, and timing. | Read | No |
 | `quote_transfers_to_program` | Required `target_program`; optional hypothetical `balances` | Transfer quotes using saved balances and Max Miles, or supplied hypothetical balances. Supplied balances are not saved. | Read | Yes |
-| `get_transfer_details` | Required `partner_name` | Partner requirements, rate, limits, processing time, and saved membership details when available. | Read | Yes |
 
 On every flight search tool, `num_stops` is the maximum number of stops: 0 means nonstop, and omitting it allows any. Award searches cover the Max Miles airline partners only: Flying Blue (KL), Cathay Pacific (CX), Qatar Airways (QR), SAS (SK), KrisFlyer (SQ) and Turkish Airlines (TK). Omitting `programs` searches all six.
 
@@ -81,7 +80,7 @@ Unused draw capacity is not redeemable Max Miles. The assistant should give a ve
 
 ## Errors, limits, and support
 
-The server validates inputs and authentication before returning a result. An invalid input or unavailable feature returns a tool error or an action-needed message; do not treat it as a successful empty result. An expired or revoked connection requires the member to reconnect. A flight search can finish without available results or fail because an external provider is unavailable. Report that state without inventing prices or availability.
+The server validates inputs and authentication before returning a result. An invalid input or unavailable feature returns a tool error or an action-needed message; do not treat it as a successful empty result. A tool error saying a permission was not granted means the connection works but the member did not grant that data; explain what is missing and that the member can reconnect to grant it. Only an authentication failure, such as an expired or revoked connection, needs the member to sign in again. A flight search can finish without available results or fail because an external provider is unavailable. Report that state without inventing prices or availability.
 
 Each member can call each tool up to 30 times per minute and 500 times per day. A limit error means the client should wait before trying again. Do not repeatedly retry a failed write. The live MCP schema and server response give the precise error and result fields for each call.
 
